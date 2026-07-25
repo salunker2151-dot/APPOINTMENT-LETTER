@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Request ❤️</title>
+  <style>
+    /* iPhone style system fonts */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Red border around the screen */
+    .screen-border {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 8px solid #ff2a5f;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Transparent Corner Hearts */
+    .corner-heart {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.35;
+      animation: float 3s ease-in-out infinite alternate;
+      z-index: 10;
+    }
+
+    .top-left { top: 20px; left: 20px; }
+    .top-right { top: 20px; right: 20px; }
+    .bottom-left { bottom: 20px; left: 20px; }
+    .bottom-right { bottom: 20px; right: 20px; }
+
+    @keyframes float {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-10px) scale(1.1); }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 30px 20px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(255, 42, 95, 0.25);
+      max-width: 380px;
+      width: 88%;
+      position: relative;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+
+    /* iPhone Style Heading */
+    h1 {
+      color: #1d1d1f;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .cat-img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin: 10px 0 20px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      position: relative;
+      min-height: 50px;
+      margin-top: 10px;
+    }
+
+    button, .continue-btn {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .yes-btn, .continue-btn {
+      background: #ff2a5f;
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 42, 95, 0.4);
+    }
+
+    .yes-btn:active, .continue-btn:active {
+      transform: scale(0.95);
+    }
+
+    .no-btn {
+      background-color: #e5e5ea;
+      color: #1d1d1f;
+      position: absolute;
+      right: 40px;
+    }
+
+    /* Step Pages Control */
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    /* Date Input Box */
+    input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid #ff2a5f;
+      border-radius: 12px;
+      margin: 15px 0 20px 0;
+      outline: none;
+      text-align: center;
+      color: #1d1d1f;
+      font-weight: 500;
+    }
+
+    p {
+      color: #48484a;
+      font-size: 17px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Red Border & Corner Hearts -->
+  <div class="screen-border"></div>
+  <div class="corner-heart top-left">❤️</div>
+  <div class="corner-heart top-right">💖</div>
+  <div class="corner-heart bottom-left">💕</div>
+  <div class="corner-heart bottom-right">❤️</div>
+
+  <!-- MAIN CARD CONTAINER -->
+  <div class="container">
+    
+    <!-- STEP 1: Main Question -->
+    <div id="step1" class="step active">
+      <h1>Prime Minister, can I get your appointment?</h1>
+      <!-- Shy Cat GIF -->
+      <img class="cat-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnFlOXByOHo4dzV4ejJsbmtjcThqZXE3dGpsa2ptZGlxdXZuNzllNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CjmvTCZf2U3p09Cn0h/giphy.gif" alt="Shy Cat">
+      <div class="btn-group">
+        <button class="yes-btn" onclick="nextStep(2)">Yes! ❤️</button>
+        <button class="no-btn" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()" ontouchstart="moveNoButton()">No 😜</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Got Appointment & Date Select -->
+    <div id="step2" class="step">
+      <h1>Yehhh!! Finally got your appointment! 🎉</h1>
+      <!-- Shy Cat GIF -->
+      <img class="cat-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnFlOXByOHo4dzV4ejJsbmtjcThqZXE3dGpsa2ptZGlxdXZuNzllNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CjmvTCZf2U3p09Cn0h/giphy.gif" alt="Shy Cat">
+      <p><b>When will you get time?</b></p>
+      <input type="date" id="dateInput">
+      <button class="continue-btn" onclick="submitDate()">Continue ✨</button>
+    </div>
+
+    <!-- STEP 3: Thank You & Final Page -->
+    <div id="step3" class="step">
+      <h1>Thanks for your precious time ❤️</h1>
+      <!-- Smiley GIF -->
+      <img class="cat-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZhcHByOHprOHBnMHR2OW5lbmYzbGg3OWlsODRyaWRsb3k4ODF3ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TdfyKrN7HGTIY/giphy.gif" alt="Smiley Cat">
+      <p id="finalMsg" style="margin-top: 10px; font-weight: 600; color: #ff2a5f;">Be ready at that date you give me! 🥰</p>
+    </div>
+
+  </div>
+
+  <script>
+    // No button jump logic
+    function moveNoButton() {
+      const noBtn = document.getElementById('noBtn');
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    // Step Switcher
+    function nextStep(stepNumber) {
+      document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+      document.getElementById(`step${stepNumber}`).classList.add('active');
+    }
+
+    // Date submission
+    function submitDate() {
+      const selectedDate = document.getElementById('dateInput').value;
+      if (selectedDate) {
+        const dateObj = new Date(selectedDate);
+        const formattedDate = dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        document.getElementById('finalMsg').innerText = `Be ready on ${formattedDate}! 🥰`;
+      }
+      nextStep(3);
+    }
+  </script>
+
+</body>
+</html>
